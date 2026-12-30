@@ -1,113 +1,27 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17251f">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Bala's Kitchen — Daily Sales</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17251f"><link rel="manifest" href="manifest.webmanifest"><title>Bala's Kitchen — Sales V2</title>
 <style>
-:root{--bg:#f4f6f2;--card:#fff;--ink:#17251f;--muted:#66736b;--green:#176b45;--line:#e3e9e3;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#17251f;color:#fff;padding:20px 16px 18px;position:sticky;top:0;z-index:2}
-h1{font-size:21px;margin:0 0 4px}.sub{color:#c5d4ca;font-size:13px}
-main{max-width:650px;margin:auto;padding:14px 12px 36px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.stat,.item,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}
-.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:25px;display:block;margin-top:3px}
-.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
-input,button{font:inherit}input[type=date],input[type=text],input[type=number]{border:1px solid #cbd5ce;border-radius:10px;padding:10px;background:#fff;color:var(--ink);min-width:0}
-.toolbar input{flex:1}
-.section{font-weight:750;margin:18px 2px 9px}
-.item{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:12px}
-.info{flex:1;min-width:0}.name{font-weight:700;overflow-wrap:anywhere}.price{color:var(--muted);font-size:13px;margin-top:2px}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:38px;height:38px;border:0;border-radius:12px;background:#e6f2eb;color:#145b3b;font-size:23px;font-weight:700}
-.qty button:disabled{opacity:.35}.count{min-width:22px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}
-.amount{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
-button.primary{background:var(--green);color:#fff;border:0;border-radius:11px;padding:11px 14px;font-weight:700}
-button.secondary{background:#e9efeb;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-button.danger{background:#fff0ef;color:var(--red);border:1px solid #f2cbc8;border-radius:11px;padding:10px 12px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
-.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:10px}
-.history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-details summary{font-weight:700;cursor:pointer;padding:4px 0}
-.editrow{display:grid;grid-template-columns:1fr 90px 42px;gap:7px;margin:8px 0}
-.editrow input{width:100%}.editrow button{border:0;border-radius:9px;background:#fff0ef;color:var(--red)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-</style>
-</head>
-<body>
-<header><h1>Bala's Kitchen</h1><div class="sub">Daily item-wise sales counter</div></header>
-<main>
- <div class="toolbar"><label for="day" style="font-size:13px;font-weight:700">Sales date</label><input id="day" type="date"></div>
- <section class="stats">
-  <div class="stat"><small>Total items sold</small><strong id="totalQty">0</strong></div>
-  <div class="stat"><small>Total sales</small><strong id="totalAmt">₹0</strong></div>
- </section>
- <div class="section">Tap + after each order</div>
- <div id="items"></div>
- <section class="panel" style="margin-top:14px">
-  <div style="font-weight:750;margin-bottom:9px">Day summary</div>
-  <div class="history-row"><span>Total quantity</span><b id="sumQty">0</b></div>
-  <div class="history-row"><span>Total collection</span><b id="sumAmt">₹0</b></div>
-  <div class="row" style="margin-top:12px">
-   <button class="secondary" id="export">Download daily report</button>
-   <button class="danger" id="reset">Clear this day's counts</button>
-  </div>
-  <div class="note">Counts save automatically on this phone in this browser. Choose another date above to view or enter that day's record.</div>
- </section>
- <section class="panel" style="margin-top:14px">
-  <details>
-   <summary>Edit menu items and prices</summary>
-   <div class="note">Change a name or price, or add an item. Changes apply to the menu on this phone.</div>
-   <div id="editor"></div>
-   <div class="row"><button class="secondary" id="add">+ Add item</button><button class="primary" id="saveMenu">Save menu</button></div>
-  </details>
- </section>
- <section class="panel" style="margin-top:14px">
-  <details>
-   <summary>Previous days' totals</summary>
-   <div id="history" class="note">No saved sales yet.</div>
-  </details>
- </section>
- <footer>Private local tracker • No account or internet needed after download</footer>
-</main>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#17251f;--muted:#66736b;--green:#176b45;--line:#e3e9e3;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui}header{background:#17251f;color:white;padding:16px;position:sticky;top:0;z-index:2}h1{font-size:21px;margin:0}.sub{font-size:12px;color:#c5d4ca}nav{display:flex;gap:7px;overflow:auto;margin-top:12px}nav button{white-space:nowrap;border:1px solid #506158;background:transparent;color:white;border-radius:20px;padding:8px 12px;font-size:13px}nav button.active{background:white;color:#17251f}main{max-width:700px;margin:auto;padding:13px 12px 40px}.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.stat,.panel,.item{background:white;border:1px solid var(--line);border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px}.toolbar{display:flex;gap:8px;align-items:center;margin:10px 0}.toolbar input{flex:1}input,button{font:inherit}input[type=date],input[type=text],input[type=number],select{border:1px solid #cbd5ce;border-radius:10px;padding:10px;background:white;color:var(--ink);min-width:0}.section{font-weight:750;margin:16px 2px 8px}.item{display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:11px}.info{flex:1;min-width:0}.name{font-weight:700;overflow-wrap:anywhere}.price,.note{color:var(--muted);font-size:12px}.qty{display:flex;align-items:center;gap:7px}.qty button{width:37px;height:37px;border:0;border-radius:11px;background:#e6f2eb;color:#145b3b;font-size:22px}.count{min-width:20px;text-align:center;font-weight:750}.primary,.secondary,.danger{border:0;border-radius:10px;padding:10px 12px;font-weight:650}.primary{background:var(--green);color:white}.secondary{background:#e9efeb;color:var(--ink)}.danger{background:#fff0ef;color:var(--red)}.row{display:flex;gap:8px}.row>*{flex:1}.history{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.note{line-height:1.45;margin-top:8px}.warn{background:#fff8e8;border:1px solid #f0dfb8;color:#754600;border-radius:11px;padding:10px;font-size:12px;margin-top:10px}.editrow{display:grid;grid-template-columns:1fr 75px 38px;gap:6px;margin:7px 0}.editrow input{width:100%}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+</style></head><body><header><h1>Bala's Kitchen</h1><div class="sub">Daily Sales Tracker · Version 2</div><nav><button class="active" data-tab="sales">Sales counter</button><button data-tab="reports">Reports</button><button data-tab="backup">Backup</button><button data-tab="menu">Menu</button></nav></header><main>
+<section id="sales" class="view active"><div class="toolbar"><b style="font-size:13px">Sales date</b><input id="day" type="date"></div><div class="stats"><div class="stat"><small>Total items sold</small><strong id="totalQty">0</strong></div><div class="stat"><small>Total sales</small><strong id="totalAmt">₹0</strong></div></div><div class="row"><button class="primary" id="closeDay">Close day & save report</button><button class="secondary" id="viewDayReport">View closing report</button></div><div id="closedNotice"></div><div class="section">Tap + after each order</div><div id="items"></div><div class="panel"><div class="history"><b>Total quantity</b><b id="sumQty">0</b></div><div class="history"><b>Total collection</b><b id="sumAmt">₹0</b></div><p class="note">Counts save automatically on this phone. Download a full backup regularly.</p></div></section>
+<section id="reports" class="view"><div class="section">Sales overview</div><div class="toolbar"><select id="period"><option value="week">This week (Mon–Sun)</option><option value="month">This month</option><option value="all">All saved dates</option></select></div><div class="stats"><div class="stat"><small>Items sold</small><strong id="periodQty">0</strong></div><div class="stat"><small>Sales amount</small><strong id="periodAmt">₹0</strong></div></div><div class="panel"><b>Top-selling item</b><div id="topItem" style="margin-top:8px">No sales yet</div></div><div class="section">Item-wise sales</div><div class="panel" id="itemReport"></div><div class="section">Daily sales history</div><div class="panel" id="dailyHistory"></div><p class="note">Reports use the current menu prices for all dates.</p></section>
+<section id="backup" class="view"><div class="section">Backup & restore</div><div class="panel"><b>Download full backup</b><p class="note">Saves menu, daily quantities and closing reports in one JSON file.</p><button class="primary" id="backupBtn" style="width:100%">Download full backup</button></div><div class="panel" style="margin-top:10px"><b>Restore from backup</b><p class="note">Choose a JSON backup previously downloaded from this app. Restore replaces current data.</p><input type="file" id="restoreFile" accept=".json,application/json" style="width:100%;margin:8px 0"><button class="secondary" id="restoreBtn" style="width:100%">Restore selected backup</button></div><div class="warn">Records are stored in this phone's browser. Clearing browser/app storage may erase them. Keep backups safely.</div></section>
+<section id="menu" class="view"><div class="section">Edit menu items and prices</div><div class="panel"><div id="editor"></div><div class="row"><button class="secondary" id="add">+ Add item</button><button class="primary" id="saveMenu">Save menu</button></div><p class="note">Menu price changes also affect displayed totals for older dates. Back up before major edits.</p></div></section></main>
 <script>
-const initial=[
-["Vada Pav",25],["Masala Vada Pav",35],["Masala Cheese Vada Pav",45],["Cheese Vada Pav",40],["Lays Vada Pav",45],
-["Tandoori Mayo Vada Pav",45],["Tandoori Mayo Grilled Vada Pav",50],["Schezwan Vada Pav",40],["Schezwan Cheese Vada Pav",50],
-["Batata Vada Chat",50],["Batata Vada Chat (Parcel)",55],["Single Vada",20],["Pav",5],["Moong Dal Bhaji",50],
-["Bhaji Pav",25],["Masala Pav (2 pc)",30],["Bread Cutlet",22]
-];
-const $=id=>document.getElementById(id);
-const keyMenu="bala_menu_v1",keySales="bala_sales_v1";
-let menu=JSON.parse(localStorage.getItem(keyMenu)||"null")||initial.map((x,i)=>({id:"i"+i,name:x[0],price:x[1]}));
-let sales=JSON.parse(localStorage.getItem(keySales)||"{}");
-const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-$("day").value=today();
-function record(){return sales[$("day").value]||(sales[$("day").value]={})}
-function save(){localStorage.setItem(keySales,JSON.stringify(sales))}
-function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
-function render(){
- const r=record();let q=0,a=0;
- $("items").innerHTML=menu.map(m=>{let n=Number(r[m.id]||0),amt=n*Number(m.price||0);q+=n;a+=amt;
- return `<div class="item"><div class="info"><div class="name">${esc(m.name)}</div><div class="price">${money(m.price)} each</div><div class="amount">${money(amt)}</div></div><div class="qty"><button aria-label="Decrease" data-act="minus" data-id="${m.id}" ${n===0?"disabled":""}>−</button><span class="count">${n}</span><button aria-label="Increase" data-act="plus" data-id="${m.id}">+</button></div></div>`}).join("");
- $("totalQty").textContent=$("sumQty").textContent=q;
- $("totalAmt").textContent=$("sumAmt").textContent=money(a);
- renderHistory();
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("items").addEventListener("click",e=>{let b=e.target.closest("button[data-act]");if(!b)return;let r=record(),id=b.dataset.id,n=Number(r[id]||0);r[id]=Math.max(0,n+(b.dataset.act==="plus"?1:-1));save();render()});
-$("day").addEventListener("change",render);
-$("reset").onclick=()=>{if(confirm("Clear all counts for "+$("day").value+"?")){delete sales[$("day").value];save();render()}};
-$("export").onclick=()=>{let r=record(),rows=[["Item","Price","Quantity","Sales"]];menu.forEach(m=>rows.push([m.name,m.price,r[m.id]||0,(r[m.id]||0)*m.price]));let csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="daily-sales-"+$("day").value+".csv";a.click();URL.revokeObjectURL(url)};
-function renderEditor(){$("editor").innerHTML=menu.map((m,i)=>`<div class="editrow"><input data-name="${i}" value="${esc(m.name)}" aria-label="Item name"><input data-price="${i}" type="number" min="0" step="1" value="${m.price}" aria-label="Price"><button data-remove="${i}" title="Remove">×</button></div>`).join("")}
-$("editor").addEventListener("click",e=>{let b=e.target.closest("[data-remove]");if(b){menu.splice(Number(b.dataset.remove),1);renderEditor()}});
-$("add").onclick=()=>{menu.push({id:"i"+Date.now(),name:"New item",price:0});renderEditor()};
-$("saveMenu").onclick=()=>{menu=menu.map((m,i)=>({...m,name:$("editor").querySelector(`[data-name="${i}"]`)?.value.trim()||m.name,price:Math.max(0,Number($("editor").querySelector(`[data-price="${i}"]`)?.value||0))}));localStorage.setItem(keyMenu,JSON.stringify(menu));render();alert("Menu saved")};
-function renderHistory(){let dates=Object.keys(sales).filter(d=>Object.values(sales[d]||{}).some(v=>Number(v)>0)).sort().reverse();$("history").innerHTML=dates.length?dates.map(d=>{let r=sales[d],q=0,a=0;menu.forEach(m=>{let n=Number(r[m.id]||0);q+=n;a+=n*Number(m.price||0)});return `<div class="history-row"><span>${d}</span><b>${q} items · ${money(a)}</b></div>`}).join(""):"No saved sales yet."}
-renderEditor();render();
-</script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
-</body></html>
+const initial=[["Vada Pav",25],["Masala Vada Pav",35],["Masala Cheese Vada Pav",45],["Cheese Vada Pav",40],["Lays Vada Pav",45],["Tandoori Mayo Vada Pav",45],["Tandoori Mayo Grilled Vada Pav",50],["Schezwan Vada Pav",40],["Schezwan Cheese Vada Pav",50],["Batata Vada Chat",50],["Batata Vada Chat (Parcel)",55],["Single Vada",20],["Pav",5],["Moong Dal Bhaji",50],["Bhaji Pav",25],["Masala Pav (2 pc)",30],["Bread Cutlet",22]];
+const $=id=>document.getElementById(id),KM="bala_menu_v1",KS="bala_sales_v1",KC="bala_closed_v2";let menu=JSON.parse(localStorage.getItem(KM)||"null")||initial.map((x,i)=>({id:"i"+i,name:x[0],price:x[1]})),sales=JSON.parse(localStorage.getItem(KS)||"{}"),closed=JSON.parse(localStorage.getItem(KC)||"{}");
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};$("day").value=today();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}function rec(d=$("day").value){return sales[d]||(sales[d]={})}function totals(r){let q=0,a=0;menu.forEach(m=>{let n=Number(r?.[m.id]||0);q+=n;a+=n*Number(m.price||0)});return{q,a}}function save(){localStorage.setItem(KS,JSON.stringify(sales));localStorage.setItem(KC,JSON.stringify(closed))}
+function renderSales(){let r=rec(),t=totals(r);$("items").innerHTML=menu.map(m=>{let n=Number(r[m.id]||0);return `<div class="item"><div class="info"><div class="name">${esc(m.name)}</div><div class="price">${money(m.price)} each · ${money(n*m.price)}</div></div><div class="qty"><button data-a="minus" data-id="${m.id}" ${n===0?"disabled":""}>−</button><span class="count">${n}</span><button data-a="plus" data-id="${m.id}">+</button></div></div>`}).join("");$("totalQty").textContent=$("sumQty").textContent=t.q;$("totalAmt").textContent=$("sumAmt").textContent=money(t.a);$("closedNotice").innerHTML=closed[$("day").value]?'<div class="warn">Closing report saved. You can still change counts; close again to update it.</div>':""}
+$("items").onclick=e=>{let b=e.target.closest("button[data-a]");if(!b)return;let r=rec(),id=b.dataset.id;r[id]=Math.max(0,Number(r[id]||0)+(b.dataset.a==="plus"?1:-1));save();renderSales()};$("day").onchange=renderSales;
+function dates(){let ds=Object.keys(sales).filter(d=>d<=today()&&Object.values(sales[d]||{}).some(v=>Number(v)>0)).sort(),p=$("period").value;if(p==="all")return ds;let n=new Date(today()+"T12:00:00"),start;if(p==="month")start=new Date(n.getFullYear(),n.getMonth(),1,12);else{start=new Date(n);start.setDate(n.getDate()-(n.getDay()+6)%7)}return ds.filter(d=>new Date(d+"T12:00:00")>=start)}
+function renderReports(){let ds=dates(),agg=menu.map(m=>({id:m.id,name:m.name,q:0,a:0}));ds.forEach(d=>agg.forEach(x=>{let m=menu.find(z=>z.id===x.id),n=Number(sales[d]?.[x.id]||0);x.q+=n;x.a+=n*Number(m.price||0)}));let q=agg.reduce((s,x)=>s+x.q,0),a=agg.reduce((s,x)=>s+x.a,0),rank=agg.filter(x=>x.q).sort((x,y)=>y.q-x.q);$("periodQty").textContent=q;$("periodAmt").textContent=money(a);$("topItem").textContent=rank.length?`${rank[0].name} — ${rank[0].q} sold`:"No sales yet";$("itemReport").innerHTML=rank.length?`<table><tr><th>Item</th><th>Qty</th><th>Sales</th></tr>${rank.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.q}</td><td>${money(x.a)}</td></tr>`).join("")}</table>`:"No sales in this period.";let rev=ds.slice().reverse();$("dailyHistory").innerHTML=rev.length?rev.map(d=>{let t=totals(sales[d]);return `<div class="history"><span>${d}${closed[d]?" · Closed":""}</span><b>${t.q} · ${money(t.a)}</b></div>`}).join(""):"No saved sales yet."}
+$("period").onchange=renderReports;
+function closing(d){let r=sales[d]||{},t=totals(r),lines=menu.filter(m=>Number(r[m.id]||0)>0).map(m=>`${m.name}: ${r[m.id]} × ₹${m.price} = ${money(Number(r[m.id])*Number(m.price))}`).join("\n");return `BALA'S KITCHEN — CLOSING REPORT\nDate: ${d}\n\n${lines||"No items sold"}\n\nTotal items: ${t.q}\nTotal sales: ${money(t.a)}`}
+$("closeDay").onclick=()=>{let d=$("day").value;if(confirm("Save/update closing report for "+d+"?")){closed[d]={closedAt:new Date().toISOString(),totals:totals(sales[d]),counts:{...sales[d]}};save();renderSales();alert("Closing report saved on this phone.")}};
+$("viewDayReport").onclick=()=>{let text=closing($("day").value);if(navigator.share)navigator.share({title:"Closing report",text}).catch(()=>alert(text));else alert(text)};
+$("backupBtn").onclick=()=>{let data={app:"Bala's Kitchen Daily Sales",version:2,exportedAt:new Date().toISOString(),menu,sales,closed},blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="bala-kitchen-full-backup-"+today()+".json";a.click();URL.revokeObjectURL(url)};
+$("restoreBtn").onclick=()=>{let f=$("restoreFile").files[0];if(!f)return alert("Select a backup JSON file first.");let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.sales||!Array.isArray(d.menu))throw 0;if(!confirm("Restore will replace current data. Continue?"))return;menu=d.menu;sales=d.sales;closed=d.closed||{};localStorage.setItem(KM,JSON.stringify(menu));save();renderAll();alert("Backup restored.")}catch(e){alert("Invalid Bala's Kitchen backup file.")}};r.readAsText(f)};
+function renderEditor(){$("editor").innerHTML=menu.map((m,i)=>`<div class="editrow"><input data-n="${i}" value="${esc(m.name)}"><input data-p="${i}" type="number" min="0" value="${m.price}"><button class="danger" data-x="${i}">×</button></div>`).join("")}
+$("editor").onclick=e=>{let b=e.target.closest("[data-x]");if(b){menu.splice(Number(b.dataset.x),1);renderEditor()}};$("add").onclick=()=>{menu.push({id:"new"+Date.now(),name:"New item",price:0});renderEditor()};$("saveMenu").onclick=()=>{menu=menu.map((m,i)=>({...m,name:$("editor").querySelector(`[data-n="${i}"]`).value.trim()||m.name,price:Math.max(0,Number($("editor").querySelector(`[data-p="${i}"]`).value||0))}));localStorage.setItem(KM,JSON.stringify(menu));renderAll();alert("Menu saved.")};
+function renderAll(){renderSales();renderReports();renderEditor()}document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="reports")renderReports()});renderAll();if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
